@@ -24,17 +24,17 @@ export function SiteHeader({ onOpenConsultation }: SiteHeaderProps = {}) {
 
   return (
     <header className="sticky top-0 z-40 bg-white/95 backdrop-blur-md border-b border-black/10 transition-colors duration-200">
-      <div className="w-full px-5 sm:px-8 lg:px-12 h-18 sm:h-20 flex items-center justify-between">
+      <div className="w-full px-5 sm:px-8 lg:px-12 h-20 sm:h-22 flex items-center justify-between">
         {/* Left: Full KaiRose 3D Gold Logo (same as footer) */}
         <Link href="/" className="group flex items-center">
-          <div className="relative h-10 w-36 sm:h-12 sm:w-44 transition-transform group-hover:scale-[1.02] duration-200">
+          <div className="relative h-14 w-32 sm:h-16 sm:w-36 md:h-18 md:w-40 transition-transform group-hover:scale-[1.02] duration-200">
             <Image
               src="/images/kairose-logo.png"
               alt="KaiRose Luxury Interior Design Studio Dubai"
               fill
               priority
               fetchPriority="high"
-              sizes="(max-width: 640px) 144px, 176px"
+              sizes="(max-width: 640px) 180px, 220px"
               className="object-contain object-left"
             />
           </div>
@@ -94,6 +94,15 @@ export function SiteHeader({ onOpenConsultation }: SiteHeaderProps = {}) {
       {/* Mobile Drawer */}
       {mobileMenuOpen && (
         <div className="md:hidden bg-[#F8F1E8] border-b border-black/10 px-6 py-6 flex flex-col gap-4 shadow-lg animate-fade-in">
+          <div className="relative h-12 w-28 mb-1">
+            <Image
+              src="/images/kairose-logo.png"
+              alt="KaiRose Luxury Interior Design Studio Dubai"
+              fill
+              sizes="160px"
+              className="object-contain object-left"
+            />
+          </div>
           <nav className="flex flex-col space-y-3 font-montserrat text-xs uppercase tracking-[0.16em]">
             {navItems.map((item) => (
               <Link

@@ -35,12 +35,12 @@ export function SiteFooter() {
           {/* Brand Column */}
           <div className="md:col-span-5 flex flex-col justify-between">
             <div>
-              <div className="relative h-12 w-40 sm:h-14 sm:w-48 mb-4">
+              <div className="relative h-20 w-48 sm:h-24 sm:w-56 md:h-28 md:w-64 mb-6">
                 <Image
                   src="/images/kairose-logo.png"
                   alt="KaiRose Luxury Interior Design and Architecture Studio Dubai UAE"
                   fill
-                  sizes="220px"
+                  sizes="(max-width: 768px) 240px, 320px"
                   className="object-contain object-left"
                 />
               </div>
