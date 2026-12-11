@@ -33,8 +33,7 @@ yarn-error.log*
 # Environment variables
 .env*
 !.env.example
-!.env.local
-!.env.local
+.env.local
 
 # Vercel & IDE
 .vercel
