@@ -4,15 +4,23 @@ import React, { useState } from "react";
 import Image from "next/image";
 import Link from "next/link";
 import { motion } from "framer-motion";
-import { siteConfig } from "@/content/site-config";
+import { useSiteConfig } from "@/components/providers/SiteConfigProvider";
 
-export function SiteFooter() {
+export function SiteFooter({ cms }: { cms?: Record<string, string> }) {
+  const siteConfig = useSiteConfig();
   const [newsletterEmail, setNewsletterEmail] = useState("");
   const [subscribed, setSubscribed] = useState(false);
 
-  const handleSubscribe = (e: React.FormEvent) => {
+  const handleSubscribe = async (e: React.FormEvent) => {
     e.preventDefault();
     if (!newsletterEmail) return;
+    try {
+      await fetch("/api/subscribe", {
+        method: "POST",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify({ email: newsletterEmail }),
+      });
+    } catch {}
     setSubscribed(true);
   };
 
@@ -46,10 +54,11 @@ export function SiteFooter() {
               </div>
 
               <p className="font-montserrat text-xs uppercase tracking-[0.2em] text-[#A98A56] font-semibold mb-3">
-                Interior Design Studio for Timeless Spaces
+                {cms?.studioTagline || "Interior Design Studio for Timeless Spaces"}
               </p>
               <p className="font-montserrat text-sm sm:text-base text-[#221E1B] font-normal max-w-sm leading-relaxed">
-                Bespoke residential architecture, luxury villa renovations, and turnkey fit-outs across Dubai’s most distinguished enclaves including Palm Jumeirah, Emirates Hills, and Downtown Dubai.
+                {cms?.studioBio ||
+                  "Bespoke residential architecture, luxury villa renovations, and turnkey fit-outs across Dubai’s most distinguished enclaves including Palm Jumeirah, Emirates Hills, and Downtown Dubai."}
               </p>
             </div>
 
@@ -148,7 +157,7 @@ export function SiteFooter() {
               {/* Private Curation Newsletter */}
               <div>
                 <span className="font-montserrat text-[11px] uppercase tracking-wider text-[#452702] font-medium block mb-2">
-                  Receive Private Design Monograph
+                  {cms?.newsletterHeading || "Receive Private Design Monograph"}
                 </span>
                 {subscribed ? (
                   <p className="text-xs text-[#452702] font-medium">

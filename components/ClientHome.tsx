@@ -19,6 +19,7 @@ import {
   ApproachStep,
   FaqItem,
 } from "@/lib/supabase";
+import { WebsiteCmsContent } from "@/content/cms-schema";
 
 interface ClientHomeProps {
   heroData: HeroData;
@@ -27,6 +28,7 @@ interface ClientHomeProps {
   testimonial: TestimonialItem;
   approachSteps: ApproachStep[];
   faqs: FaqItem[];
+  cmsData?: WebsiteCmsContent;
 }
 
 export function ClientHome({
@@ -36,6 +38,7 @@ export function ClientHome({
   testimonial,
   approachSteps,
   faqs,
+  cmsData,
 }: ClientHomeProps) {
   const [modalOpen, setModalOpen] = useState(false);
   const [modalTopic, setModalTopic] = useState("General Consultation");
@@ -61,38 +64,43 @@ export function ClientHome({
         {/* 3. Our Services Section */}
         <OurServicesSection
           services={services}
+          cms={cmsData?.services_section}
           onOpenConsultation={handleOpenConsultation}
         />
 
         {/* 4. Popular Designs Section */}
         <PopularDesignsSection
           designs={designs}
+          cms={cmsData?.popular_designs_section}
           onOpenConsultation={handleOpenConsultation}
         />
 
         {/* 5. Testimonials Section */}
         <TestimonialsSection
           testimonial={testimonial}
+          cms={cmsData?.testimonials_section}
           onOpenConsultation={handleOpenConsultation}
         />
 
         {/* 6. Why KaiRose Section */}
         <WhyKairoseSection
+          cms={cmsData?.why_kairose_section}
           onOpenConsultation={handleOpenConsultation}
         />
 
         {/* 7. Our Approach Section */}
         <OurApproachSection
           steps={approachSteps}
+          cms={cmsData?.our_approach_section}
           onOpenConsultation={handleOpenConsultation}
         />
 
         {/* 8. Frequently Asked Question Section */}
-        <FaqSection faqs={faqs} />
+        <FaqSection faqs={faqs} cms={cmsData?.faq_section} />
       </main>
 
       {/* 9. Footer */}
-      <SiteFooter />
+      <SiteFooter cms={cmsData?.footer_section} />
 
       {/* 10. Consultation Modal */}
       <ConsultationModal

@@ -1,12 +1,23 @@
 import { MetadataRoute } from "next";
 import { siteConfig } from "@/content/site-config";
+import { getAllServiceSlugs } from "@/content/services";
 
 export default function sitemap(): MetadataRoute.Sitemap {
+  const now = new Date().toISOString();
+  const serviceSlugs = getAllServiceSlugs();
+
+  const serviceEntries: MetadataRoute.Sitemap = serviceSlugs.map((slug) => ({
+    url: `${siteConfig.siteUrl}/services/${slug}`,
+    lastModified: now,
+    changeFrequency: "monthly",
+    priority: 0.85,
+  }));
+
   return [
     {
       url: siteConfig.siteUrl,
-      lastModified: "2026-11-09T00:00:00.000Z",
-      changeFrequency: "weekly" as const,
+      lastModified: now,
+      changeFrequency: "weekly",
       priority: 1.0,
       images: [
         `${siteConfig.siteUrl}/images/og-kairose.jpg`,
@@ -24,38 +35,21 @@ export default function sitemap(): MetadataRoute.Sitemap {
     },
     {
       url: `${siteConfig.siteUrl}/services`,
-      lastModified: "2026-11-09T00:00:00.000Z",
-      changeFrequency: "weekly" as const,
+      lastModified: now,
+      changeFrequency: "weekly",
       priority: 0.9,
     },
-    {
-      url: `${siteConfig.siteUrl}/services/space-planning`,
-      lastModified: "2026-11-09T00:00:00.000Z",
-      changeFrequency: "monthly" as const,
-      priority: 0.85,
-    },
-    {
-      url: `${siteConfig.siteUrl}/services/interior-design`,
-      lastModified: "2026-11-09T00:00:00.000Z",
-      changeFrequency: "monthly" as const,
-      priority: 0.85,
-    },
-    {
-      url: `${siteConfig.siteUrl}/services/light-design`,
-      lastModified: "2026-11-09T00:00:00.000Z",
-      changeFrequency: "monthly" as const,
-      priority: 0.85,
-    },
+    ...serviceEntries,
     {
       url: `${siteConfig.siteUrl}/about`,
-      lastModified: "2026-11-10T00:00:00.000Z",
-      changeFrequency: "monthly" as const,
+      lastModified: now,
+      changeFrequency: "monthly",
       priority: 0.9,
     },
     {
       url: `${siteConfig.siteUrl}/contact`,
-      lastModified: "2026-11-14T00:00:00.000Z",
-      changeFrequency: "monthly" as const,
+      lastModified: now,
+      changeFrequency: "monthly",
       priority: 0.9,
     },
   ];

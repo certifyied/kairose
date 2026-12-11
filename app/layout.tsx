@@ -10,6 +10,7 @@ import {
 } from "@/lib/schema";
 import { defaultFaqs } from "@/lib/supabase";
 import { SmoothScrollProvider } from "@/components/providers/SmoothScrollProvider";
+import { SiteConfigProvider } from "@/components/providers/SiteConfigProvider";
 
 const montserrat = Montserrat({
   variable: "--font-montserrat",
@@ -112,14 +113,32 @@ export const metadata: Metadata = {
       "max-snippet": -1,
     },
   },
+  icons: {
+    icon: [
+      { url: "/favicon.ico", sizes: "any" },
+      { url: "/icon.png", type: "image/png", sizes: "192x192" },
+    ],
+    apple: [{ url: "/apple-icon.png", sizes: "180x180", type: "image/png" }],
+    shortcut: ["/favicon.ico"],
+  },
+  manifest: "/manifest.webmanifest",
   other: {
     "geo.region": "AE-DU",
+    "geo.country": "AE",
     "geo.placename": "Dubai, United Arab Emirates",
     "geo.position": "25.2604;55.3341",
     "ICBM": "25.2604, 55.3341",
+    "og:locality": "Dubai",
+    "og:region": "Dubai",
+    "og:country-name": "United Arab Emirates",
+    "og:email": siteConfig.email,
+    "og:phone_number": siteConfig.phoneToken,
     "DC.title": "KaiRose | Luxury Interior Design Studio Dubai",
     "DC.creator": "KaiRose Interior Design and Technical Services LLC",
     "DC.coverage": "Dubai, Abu Dhabi, United Arab Emirates",
+    "classification": "Luxury Interior Architecture & Turnkey Fit-Out",
+    "rating": "General",
+    "distribution": "Global",
     "theme-color": "#452702",
   },
 };
@@ -140,6 +159,8 @@ export default function RootLayout({
       className={`${montserrat.variable} ${cinzel.variable} h-full antialiased`}
     >
       <head>
+        <link rel="author" href="/humans.txt" />
+        <link rel="alternate" type="text/plain" title="LLMs.txt" href="/llms.txt" />
         {/* Structured Data / Rich Snippets (Schema.org) */}
         <script
           type="application/ld+json"
@@ -167,11 +188,13 @@ export default function RootLayout({
         />
       </head>
       <body className="min-h-full flex flex-col bg-[#F8F1E8] text-[#221E1B] selection:bg-[#452702] selection:text-white font-montserrat">
-        <SmoothScrollProvider>
-          <main id="main-content" className="flex-1 flex flex-col">
-            {children}
-          </main>
-        </SmoothScrollProvider>
+        <SiteConfigProvider>
+          <SmoothScrollProvider>
+            <main id="main-content" className="flex-1 flex flex-col">
+              {children}
+            </main>
+          </SmoothScrollProvider>
+        </SiteConfigProvider>
       </body>
     </html>
   );

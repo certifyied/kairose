@@ -26,8 +26,8 @@ export function HeroMockup({ data, onOpenConsultation }: HeroMockupProps) {
     return () => window.removeEventListener("resize", checkMobile);
   }, []);
 
-  // High-resolution WebP images from designer's PDF with SEO-optimized alt descriptions
-  const cards = [
+  // Use CMS/Supabase images with curated defaults
+  const defaultCards = [
     {
       url: "/images/hero1/videoframe_1439.png",
       alt: "KaiRose Dubai royal dining salon with arched windows, stone fireplace, and white peacock centerpiece",
@@ -41,6 +41,10 @@ export function HeroMockup({ data, onOpenConsultation }: HeroMockupProps) {
       alt: "KaiRose Dubai avant-garde salon with sculpted hot-pink club armchairs and chartreuse fireplace mantel",
     },
   ];
+  const cards = [0, 1, 2].map((idx) => ({
+    url: data.images?.[idx]?.url || defaultCards[idx].url,
+    alt: data.images?.[idx]?.alt || defaultCards[idx].alt,
+  }));
 
   const brandLetters = Array.from(data.brandTitle || "KAIROSE");
 

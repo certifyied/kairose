@@ -1,0 +1,16 @@
+/* TEAM */
+Studio: KaiRose Interior Design and Technical Services LLC
+Role: Luxury Interior Architecture, Turnkey Fit-Out & Technical Contracting
+Location: 112, Makateb Building, Port Saeed, Deira, Dubai, United Arab Emirates
+Email: info@kairosegroup.com
+Phone: +971 54 400 9289
+Website: https://kairose.ae
+
+/* THANKS */
+Clients & Architectural Partners across Palm Jumeirah, Emirates Hills, Downtown Dubai, Dubai Hills Estate, and Jumeirah Bay Island.
+
+/* SITE */
+Last update: 2026-12-10
+Language: English (en-AE)
+Standards: HTML5, CSS3, Next.js 16, Schema.org JSON-LD, OpenGraph, Geo-SEO, GEO (llms.txt)
+Doctype: HTML5

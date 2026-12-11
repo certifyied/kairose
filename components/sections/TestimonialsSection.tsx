@@ -7,6 +7,7 @@ import { TestimonialItem } from "@/lib/supabase";
 
 interface TestimonialsSectionProps {
   testimonial?: TestimonialItem;
+  cms?: Record<string, string>;
   onOpenConsultation?: (topic?: string) => void;
 }
 
@@ -84,6 +85,7 @@ const clientReviews: ClientReview[] = [
 ];
 
 export function TestimonialsSection({
+  cms,
   onOpenConsultation,
 }: TestimonialsSectionProps) {
   const [currentIndex, setCurrentIndex] = useState(0);
@@ -155,14 +157,15 @@ export function TestimonialsSection({
             <div className="flex items-center gap-2.5 mb-2">
               <span className="w-2 h-2 rounded-full bg-[#7E4E15]" />
               <span className="text-xs uppercase tracking-[0.24em] font-semibold text-[#7E4E15]">
-                Client Experiences
+                {cms?.badgeText || "Client Experiences"}
               </span>
             </div>
             <h2 className="font-cradley text-3xl sm:text-4xl md:text-5xl text-[#452702] uppercase tracking-wide leading-tight">
-              Testimonials
+              {cms?.headline || "Testimonials"}
             </h2>
             <p className="font-montserrat text-sm sm:text-base text-[#221E1B] font-normal mt-2 max-w-xl">
-              Authentic stories from our bespoke residential and commercial commissions across the UAE.
+              {cms?.subtitle ||
+                "Authentic stories from our bespoke residential and commercial commissions across the UAE."}
             </p>
           </motion.div>
 

@@ -6,11 +6,13 @@ import { ApproachStep } from "@/lib/supabase";
 
 interface OurApproachSectionProps {
   steps: ApproachStep[];
+  cms?: Record<string, string>;
   onOpenConsultation?: (topic?: string) => void;
 }
 
 export function OurApproachSection({
   steps,
+  cms,
   onOpenConsultation,
 }: OurApproachSectionProps) {
   return (
@@ -31,7 +33,7 @@ export function OurApproachSection({
           className="text-center mb-12 sm:mb-16"
         >
           <h2 className="font-cradley text-3xl sm:text-4xl md:text-5xl text-[#452702] font-normal uppercase tracking-wider">
-            Our Approach
+            {cms?.headline || "Our Approach"}
           </h2>
         </motion.div>
 

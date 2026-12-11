@@ -20,9 +20,10 @@ import { motion } from "framer-motion";
 import { SiteHeader } from "@/components/sections/SiteHeader";
 import { SiteFooter } from "@/components/sections/SiteFooter";
 import { ConsultationModal } from "@/components/ui/ConsultationModal";
-import { siteConfig } from "@/content/site-config";
+import { useSiteConfig } from "@/components/providers/SiteConfigProvider";
 
 export function AboutClient() {
+  const siteConfig = useSiteConfig();
   const [modalOpen, setModalOpen] = useState(false);
   const [modalTopic, setModalTopic] = useState("About Page Inquiry");
 

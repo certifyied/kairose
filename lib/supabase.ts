@@ -1,13 +1,30 @@
 import { createClient } from "@supabase/supabase-js";
+import { siteConfig } from "@/content/site-config";
+import {
+  DEFAULT_WEBSITE_CMS,
+  WebsiteCmsContent,
+} from "@/content/cms-schema";
+import { getSupabaseAdmin } from "@/lib/supabase-admin";
 
-// Optional environment variables for Supabase
+// Optional environment variables for Supabase (supports new Publishable key & legacy Anon key)
 const supabaseUrl = process.env.NEXT_PUBLIC_SUPABASE_URL || "";
-const supabaseAnonKey = process.env.NEXT_PUBLIC_SUPABASE_ANON_KEY || "";
+const supabasePublishableKey =
+  process.env.NEXT_PUBLIC_SUPABASE_PUBLISHABLE_KEY ||
+  process.env.NEXT_PUBLIC_SUPABASE_ANON_KEY ||
+  "";
 
 export const supabase =
-  supabaseUrl && supabaseAnonKey
-    ? createClient(supabaseUrl, supabaseAnonKey)
+  supabaseUrl && supabasePublishableKey
+    ? createClient(supabaseUrl, supabasePublishableKey)
     : null;
+
+function getReadClient() {
+  if (typeof window === "undefined") {
+    const admin = getSupabaseAdmin();
+    if (admin) return admin;
+  }
+  return supabase;
+}
 
 // ==========================================
 // Types
@@ -64,6 +81,82 @@ export interface FaqItem {
   id: string;
   question: string;
   answer: string;
+}
+
+export interface SiteSettings {
+  phone: string;
+  phoneMobile: string;
+  email: string;
+  secondaryEmail: string;
+  whatsappNumber: string;
+  whatsappMessage: string;
+  address: string;
+  hours: string;
+  websiteDisplay: string;
+  websiteUrl: string;
+  instagram: string;
+  linkedin: string;
+  pinterest: string;
+  legalName: string;
+  brandTagline: string;
+}
+
+export const defaultSiteSettings: SiteSettings = {
+  phone: siteConfig.phoneToken,
+  phoneMobile: siteConfig.phoneMobile,
+  email: siteConfig.email,
+  secondaryEmail: siteConfig.secondaryEmail,
+  whatsappNumber: siteConfig.whatsAppToken,
+  whatsappMessage: "Hello KaiRose, I would like to inquire about a private consultation",
+  address: siteConfig.addressToken,
+  hours: siteConfig.hours,
+  websiteDisplay: siteConfig.websiteDisplay,
+  websiteUrl: siteConfig.websiteUrl,
+  instagram: siteConfig.socials.instagram,
+  linkedin: siteConfig.socials.linkedin,
+  pinterest: siteConfig.socials.pinterest,
+  legalName: siteConfig.legalName,
+  brandTagline: siteConfig.tagline,
+};
+
+export function sanitizePhoneForHref(phone: string): string {
+  const cleaned = phone.replace(/[^\d+]/g, "");
+  return cleaned || "+971544009289";
+}
+
+export function sanitizeWhatsappForUrl(number: string, message: string): string {
+  const digits = number.replace(/\D/g, "") || "971544009289";
+  const encodedMsg = encodeURIComponent(
+    message || "Hello KaiRose, I would like to inquire about a private consultation"
+  );
+  return `https://wa.me/${digits}?text=${encodedMsg}`;
+}
+
+export function buildDynamicSiteConfig(settings: SiteSettings) {
+  return {
+    ...siteConfig,
+    legalName: settings.legalName || siteConfig.legalName,
+    tagline: settings.brandTagline || siteConfig.tagline,
+    addressToken: settings.address || siteConfig.addressToken,
+    phoneToken: settings.phone || siteConfig.phoneToken,
+    phoneMobile: settings.phoneMobile || settings.phone || siteConfig.phoneMobile,
+    phoneCallUrl: `tel:${sanitizePhoneForHref(settings.phone || siteConfig.phoneToken)}`,
+    email: settings.email || siteConfig.email,
+    secondaryEmail: settings.secondaryEmail || siteConfig.secondaryEmail,
+    whatsAppToken: settings.whatsappNumber || siteConfig.whatsAppToken,
+    whatsAppUrl: sanitizeWhatsappForUrl(
+      settings.whatsappNumber || siteConfig.whatsAppToken,
+      settings.whatsappMessage
+    ),
+    hours: settings.hours || siteConfig.hours,
+    websiteDisplay: settings.websiteDisplay || siteConfig.websiteDisplay,
+    websiteUrl: settings.websiteUrl || siteConfig.websiteUrl,
+    socials: {
+      instagram: settings.instagram || siteConfig.socials.instagram,
+      linkedin: settings.linkedin || siteConfig.socials.linkedin,
+      pinterest: settings.pinterest || siteConfig.socials.pinterest,
+    },
+  };
 }
 
 // ==========================================
@@ -335,9 +428,10 @@ export const defaultFaqs: FaqItem[] = [
 // ==========================================
 
 export async function getHeroContent(): Promise<HeroData> {
-  if (!supabase) return defaultHeroData;
+  const client = getReadClient();
+  if (!client) return defaultHeroData;
   try {
-    const { data, error } = await supabase
+    const { data, error } = await client
       .from("homepage_hero")
       .select("*")
       .single();
@@ -356,9 +450,10 @@ export async function getHeroContent(): Promise<HeroData> {
 }
 
 export async function getServices(): Promise<ServiceItem[]> {
-  if (!supabase) return defaultServices;
+  const client = getReadClient();
+  if (!client) return defaultServices;
   try {
-    const { data, error } = await supabase
+    const { data, error } = await client
       .from("services")
       .select("*")
       .order("sort_order", { ascending: true });
@@ -377,12 +472,13 @@ export async function getServices(): Promise<ServiceItem[]> {
 }
 
 export async function getPopularDesigns(category?: string): Promise<DesignProject[]> {
-  if (!supabase) {
+  const client = getReadClient();
+  if (!client) {
     if (!category || category === "All") return defaultPopularDesigns;
     return defaultPopularDesigns.filter((item) => item.category === category);
   }
   try {
-    let query = supabase.from("popular_designs").select("*").order("sort_order", { ascending: true });
+    let query = client.from("popular_designs").select("*").order("sort_order", { ascending: true });
     if (category && category !== "All") {
       query = query.eq("category", category);
     }
@@ -406,9 +502,10 @@ export async function getPopularDesigns(category?: string): Promise<DesignProjec
 }
 
 export async function getTestimonial(): Promise<TestimonialItem> {
-  if (!supabase) return defaultTestimonial;
+  const client = getReadClient();
+  if (!client) return defaultTestimonial;
   try {
-    const { data, error } = await supabase
+    const { data, error } = await client
       .from("testimonials")
       .select("*")
       .limit(1)
@@ -429,9 +526,10 @@ export async function getTestimonial(): Promise<TestimonialItem> {
 }
 
 export async function getFaqs(): Promise<FaqItem[]> {
-  if (!supabase) return defaultFaqs;
+  const client = getReadClient();
+  if (!client) return defaultFaqs;
   try {
-    const { data, error } = await supabase
+    const { data, error } = await client
       .from("faqs")
       .select("*")
       .order("sort_order", { ascending: true });
@@ -443,5 +541,62 @@ export async function getFaqs(): Promise<FaqItem[]> {
     }));
   } catch {
     return defaultFaqs;
+  }
+}
+
+export async function getSiteSettings(): Promise<SiteSettings> {
+  const client = getReadClient();
+  if (!client) return defaultSiteSettings;
+  try {
+    const { data, error } = await client
+      .from("site_settings")
+      .select("*")
+      .eq("id", "global")
+      .single();
+    if (error || !data) return defaultSiteSettings;
+    return {
+      phone: data.phone || defaultSiteSettings.phone,
+      phoneMobile: data.phone_mobile || data.phone || defaultSiteSettings.phoneMobile,
+      email: data.email || defaultSiteSettings.email,
+      secondaryEmail: data.secondary_email || defaultSiteSettings.secondaryEmail,
+      whatsappNumber: data.whatsapp_number || defaultSiteSettings.whatsappNumber,
+      whatsappMessage: data.whatsapp_message || defaultSiteSettings.whatsappMessage,
+      address: data.address || defaultSiteSettings.address,
+      hours: data.hours || defaultSiteSettings.hours,
+      websiteDisplay: data.website_display || defaultSiteSettings.websiteDisplay,
+      websiteUrl: data.website_url || defaultSiteSettings.websiteUrl,
+      instagram: data.instagram || defaultSiteSettings.instagram,
+      linkedin: data.linkedin || defaultSiteSettings.linkedin,
+      pinterest: data.pinterest || defaultSiteSettings.pinterest,
+      legalName: data.legal_name || defaultSiteSettings.legalName,
+      brandTagline: data.brand_tagline || defaultSiteSettings.brandTagline,
+    };
+  } catch {
+    return defaultSiteSettings;
+  }
+}
+
+export async function getWebsiteCms(): Promise<WebsiteCmsContent> {
+  const merged: WebsiteCmsContent = Object.fromEntries(
+    Object.entries(DEFAULT_WEBSITE_CMS).map(([k, v]) => [k, { ...v }])
+  );
+  const client = getReadClient();
+  if (!client) return merged;
+  try {
+    const { data, error } = await client
+      .from("website_cms")
+      .select("section_key, content");
+    if (error || !data || data.length === 0) return merged;
+    for (const row of data) {
+      if (row.section_key && row.content && typeof row.content === "object") {
+        merged[row.section_key] = {
+          ...(merged[row.section_key] || {}),
+          ...(row.content as Record<string, string>),
+        };
+      }
+    }
+    return merged;
+  } catch {
+    return merged;
   }
 }

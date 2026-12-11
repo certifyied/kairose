@@ -5,10 +5,11 @@ import Image from "next/image";
 import { motion } from "framer-motion";
 
 interface WhyKairoseSectionProps {
+  cms?: Record<string, string>;
   onOpenConsultation?: (topic?: string) => void;
 }
 
-export function WhyKairoseSection({ onOpenConsultation }: WhyKairoseSectionProps) {
+export function WhyKairoseSection({ cms, onOpenConsultation }: WhyKairoseSectionProps) {
   return (
     <section id="why-kairose" className="w-full bg-[#F8F1E8] py-16 sm:py-24 border-t border-black/10 overflow-hidden">
       <div className="w-full flex flex-col items-center text-center">
@@ -26,7 +27,7 @@ export function WhyKairoseSection({ onOpenConsultation }: WhyKairoseSectionProps
           }}
           className="font-cradley text-3xl sm:text-4xl md:text-5xl text-[#7E4E15] font-normal uppercase tracking-wider mb-8 sm:mb-12 px-4"
         >
-          Why KaiRose
+          {cms?.headline || "Why KaiRose"}
         </motion.h2>
 
         {/* Central Architectural Line Art Illustration - Refined Luxury Proportions */}
@@ -46,8 +47,11 @@ export function WhyKairoseSection({ onOpenConsultation }: WhyKairoseSectionProps
         >
           <div className="relative w-full max-w-[1200px] aspect-[1774/887] max-h-[580px]">
             <Image
-              src="/images/why-kairose.png"
-              alt="KaiRose Dubai classical interior architecture drawing, bespoke spatial layout, and custom villa styling"
+              src={cms?.imageUrl || "/images/why-kairose.png"}
+              alt={
+                cms?.imageAlt ||
+                "KaiRose Dubai classical interior architecture drawing, bespoke spatial layout, and custom villa styling"
+              }
               fill
               sizes="(max-width: 1200px) 95vw, 1200px"
               className="object-contain object-center"
@@ -72,7 +76,8 @@ export function WhyKairoseSection({ onOpenConsultation }: WhyKairoseSectionProps
           className="max-w-4xl mx-auto px-4 mb-10 sm:mb-12"
         >
           <p className="font-montserrat font-normal text-[18px] sm:text-[21px] md:text-[25px] leading-relaxed md:leading-[1.65] text-[#221E1B]">
-            Bespoke spaces shaped around your lifestyle, bringing together considered materials, purposeful details and timeless design. Bespoke spaces shaped around your lifestyle, bringing together considered materials, purposeful details and timeless design. Bespoke spaces shaped around your lifestyle, bringing together considered materials, purposeful details and timeless design.
+            {cms?.quote ||
+              "Bespoke spaces shaped around your lifestyle, bringing together considered materials, purposeful details and timeless design. Bespoke spaces shaped around your lifestyle, bringing together considered materials, purposeful details and timeless design. Bespoke spaces shaped around your lifestyle, bringing together considered materials, purposeful details and timeless design."}
           </p>
         </motion.div>
 

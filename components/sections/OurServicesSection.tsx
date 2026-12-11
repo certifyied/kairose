@@ -9,6 +9,7 @@ import { ServiceItem } from "@/lib/supabase";
 
 interface OurServicesSectionProps {
   services?: ServiceItem[];
+  cms?: Record<string, string>;
   onOpenConsultation?: (topic?: string) => void;
 }
 
@@ -64,6 +65,7 @@ const serviceItems = [
 ];
 
 export function OurServicesSection({
+  cms,
   onOpenConsultation,
 }: OurServicesSectionProps) {
   const [selectedIndex, setSelectedIndex] = useState(0);
@@ -127,7 +129,7 @@ export function OurServicesSection({
               >
                 <span className="w-2.5 h-2.5 rounded-full bg-[#7E4E15]" />
                 <h3 className="font-montserrat font-bold text-xs sm:text-sm uppercase tracking-[0.24em] text-[#7E4E15]">
-                  Our Services
+                  {cms?.eyebrow || "Our Services"}
                 </h3>
               </motion.div>
 
@@ -175,7 +177,8 @@ export function OurServicesSection({
               {/* Core Capabilities Ribbon */}
               <div className="mt-8 pt-5 border-t border-black/10 w-full">
                 <p className="text-[11px] sm:text-xs font-montserrat uppercase tracking-[0.14em] text-[#7E4E15] font-semibold leading-relaxed">
-                  Specialized Capabilities: Glass Works • Signages • Upholstery • Commercial Malls • Corporate Offices
+                  {cms?.capabilitiesRibbon ||
+                    "Specialized Capabilities: Glass Works • Signages • Upholstery • Commercial Malls • Corporate Offices"}
                 </p>
               </div>
 
@@ -185,7 +188,7 @@ export function OurServicesSection({
                   href="/services"
                   className="inline-flex items-center gap-1.5 text-[#452702] hover:text-[#7E4E15] hover:underline font-bold"
                 >
-                  <span>Explore Full Services Directory</span>
+                  <span>{cms?.directoryCtaText || "Explore Full Services Directory"}</span>
                   <ArrowUpRight className="w-4 h-4" />
                 </Link>
 
@@ -197,7 +200,7 @@ export function OurServicesSection({
                     }
                     className="text-[#7E4E15] hover:text-[#452702] hover:underline font-bold cursor-pointer"
                   >
-                    Quick Inquiry
+                    {cms?.quickInquiryText || "Quick Inquiry"}
                   </button>
                 )}
               </div>

@@ -1,4 +1,5 @@
 import { NextResponse } from "next/server";
+import { getSupabaseAdmin } from "@/lib/supabase-admin";
 
 export async function POST(request: Request) {
   try {
@@ -11,11 +12,17 @@ export async function POST(request: Request) {
       );
     }
 
-    // TODO: Connect to KaiRose Newsletter provider (Klaviyo / Mailchimp / CRM)
-    console.log("[KaiRose Journal Subscription]", {
-      timestamp: new Date().toISOString(),
-      email,
-    });
+    const cleanEmail = String(email).trim().toLowerCase();
+    const supabaseAdmin = getSupabaseAdmin();
+    if (supabaseAdmin) {
+      const { error } = await supabaseAdmin
+        .from("newsletter_subscribers")
+        .upsert({ email: cleanEmail }, { onConflict: "email" });
+
+      if (error) {
+        console.warn("[KaiRose Subscribe] Supabase upsert warning:", error.message);
+      }
+    }
 
     return NextResponse.json(
       { success: true, message: "Thank you for subscribing to The KaiRose Journal." },

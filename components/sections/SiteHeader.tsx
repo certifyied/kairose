@@ -3,13 +3,14 @@
 import React, { useState } from "react";
 import Image from "next/image";
 import Link from "next/link";
-import { siteConfig } from "@/content/site-config";
+import { useSiteConfig } from "@/components/providers/SiteConfigProvider";
 
 interface SiteHeaderProps {
   onOpenConsultation?: (topic?: string) => void;
 }
 
 export function SiteHeader({ onOpenConsultation }: SiteHeaderProps = {}) {
+  const siteConfig = useSiteConfig();
   void onOpenConsultation;
   const [mobileMenuOpen, setMobileMenuOpen] = useState(false);
 

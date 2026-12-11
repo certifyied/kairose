@@ -8,9 +8,10 @@ import { FaqItem } from "@/lib/supabase";
 
 interface FaqSectionProps {
   faqs: FaqItem[];
+  cms?: Record<string, string>;
 }
 
-export function FaqSection({ faqs }: FaqSectionProps) {
+export function FaqSection({ faqs, cms }: FaqSectionProps) {
   const [openIndex, setOpenIndex] = useState<number | null>(0);
 
   const toggleAccordion = (index: number) => {
@@ -35,10 +36,10 @@ export function FaqSection({ faqs }: FaqSectionProps) {
           className="text-center mb-12 sm:mb-16"
         >
           <span className="inline-block text-xs uppercase tracking-[0.24em] text-[#7E4E15] font-semibold mb-3">
-            FAQ
+            {cms?.eyebrow || "FAQ"}
           </span>
           <h2 className="font-cradley text-3xl sm:text-4xl md:text-5xl text-[#452702] font-normal uppercase tracking-wider">
-            Frequently Asked Questions (FAQs)
+            {cms?.headline || "Frequently Asked Questions (FAQs)"}
           </h2>
         </motion.div>
 
@@ -127,8 +128,14 @@ export function FaqSection({ faqs }: FaqSectionProps) {
               className="relative w-full max-w-sm sm:max-w-md aspect-[3/4] rounded-[6px] overflow-hidden shadow-md border border-black/10 bg-[#EFE6DC]"
             >
               <Image
-                src="/images/hero1/20f291b13682b88ac6159f8b25f69d05c38387f7-5400x4029.avif"
-                alt="KaiRose Dubai luxury residential living salon with bespoke architectural archways, curated lighting, and Italian furnishings"
+                src={
+                  cms?.imageUrl ||
+                  "/images/hero1/20f291b13682b88ac6159f8b25f69d05c38387f7-5400x4029.avif"
+                }
+                alt={
+                  cms?.imageAlt ||
+                  "KaiRose Dubai luxury residential living salon with bespoke architectural archways, curated lighting, and Italian furnishings"
+                }
                 fill
                 sizes="(max-width: 1024px) 80vw, 420px"
                 className="object-cover object-center"

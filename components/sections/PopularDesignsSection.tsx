@@ -8,6 +8,7 @@ import { DesignProject } from "@/lib/supabase";
 
 interface PopularDesignsSectionProps {
   designs: DesignProject[];
+  cms?: Record<string, string>;
   onOpenConsultation?: (topic?: string) => void;
 }
 
@@ -15,6 +16,7 @@ const categories = ["All", "Living", "Kitchen", "Bedroom", "Wardrobe", "Dining"]
 
 export function PopularDesignsSection({
   designs,
+  cms,
   onOpenConsultation,
 }: PopularDesignsSectionProps) {
   const [activeCategory, setActiveCategory] = useState<string>("All");
@@ -54,16 +56,17 @@ export function PopularDesignsSection({
           <div className="flex justify-center mb-3">
             <span className="inline-flex items-center gap-2 px-3.5 py-1 rounded-full border border-[#452702]/15 bg-[#FAF6F0] text-[10px] sm:text-xs uppercase tracking-[0.22em] text-[#7E4E15] font-montserrat font-medium shadow-[0_1px_4px_rgba(69,39,2,0.04)]">
               <span className="w-1.5 h-1.5 rounded-full bg-[#7E4E15]" />
-              Curated Portfolio Index
+              {cms?.badgeText || "Curated Portfolio Index"}
             </span>
           </div>
 
           <h2 className="font-cradley text-3xl sm:text-4xl md:text-5xl lg:text-6xl text-[#452702] font-normal uppercase tracking-[0.06em] leading-tight mb-3">
-            Popular Designs
+            {cms?.headline || "Popular Designs"}
           </h2>
 
           <p className="max-w-2xl mx-auto font-montserrat text-sm sm:text-base text-[#221E1B] font-normal leading-relaxed">
-            Explore our award-winning private residences, penthouses, and turnkey architectural commissions crafted across Dubai&apos;s most prestigious enclaves.
+            {cms?.subtitle ||
+              "Explore our award-winning private residences, penthouses, and turnkey architectural commissions crafted across Dubai's most prestigious enclaves."}
           </p>
         </motion.div>
 

@@ -16,9 +16,10 @@ import {
 } from "lucide-react";
 import { SiteHeader } from "@/components/sections/SiteHeader";
 import { SiteFooter } from "@/components/sections/SiteFooter";
-import { siteConfig } from "@/content/site-config";
+import { useSiteConfig } from "@/components/providers/SiteConfigProvider";
 
 export function ContactClient() {
+  const siteConfig = useSiteConfig();
   const [formData, setFormData] = useState({
     name: "",
     email: "",
@@ -38,6 +39,7 @@ export function ContactClient() {
         headers: { "Content-Type": "application/json" },
         body: JSON.stringify({
           ...formData,
+          notes: formData.message,
           topic: `Contact Page Inquiry: ${formData.projectType}`,
         }),
       });

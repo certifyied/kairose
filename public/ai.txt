@@ -1,0 +1,22 @@
+# AI Crawler & Generative Engine Optimization Policy - KaiRose Dubai
+User-agent: GPTBot
+Allow: /
+
+User-agent: ChatGPT-User
+Allow: /
+
+User-agent: PerplexityBot
+Allow: /
+
+User-agent: ClaudeBot
+Allow: /
+
+User-agent: Google-Extended
+Allow: /
+
+User-agent: Applebot-Extended
+Allow: /
+
+Sitemap: https://kairose.ae/sitemap.xml
+LLMs-Txt: https://kairose.ae/llms.txt
+AI-Markdown: https://kairose.ae/ai.md

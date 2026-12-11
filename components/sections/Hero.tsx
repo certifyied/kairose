@@ -4,7 +4,7 @@ import React, { useState, useEffect } from "react";
 import Image from "next/image";
 import Link from "next/link";
 import { Eyebrow } from "@/components/ui/Eyebrow";
-import { siteConfig } from "@/content/site-config";
+import { useSiteConfig } from "@/components/providers/SiteConfigProvider";
 
 const heroSlides = [
   {
@@ -30,6 +30,7 @@ const heroSlides = [
 ];
 
 export function Hero() {
+  const siteConfig = useSiteConfig();
   const [currentSlide, setCurrentSlide] = useState(0);
   const [formSubmitted, setFormSubmitted] = useState(false);
   const [contactData, setContactData] = useState({
